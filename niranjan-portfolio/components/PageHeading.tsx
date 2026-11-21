@@ -1,0 +1,1 @@
+export default function PageHeading({title,accent,subtitle}:{title:string,accent:string,subtitle:string}){return <div className="text-center pt-16 pb-10"><h1 className="section-title">{title} <span className="text-cyan-400">{accent}</span></h1><p className="text-slate-300 max-w-2xl mx-auto mt-4">{subtitle}</p></div>}

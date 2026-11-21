@@ -1,0 +1,1 @@
+import PageHeading from '@/components/PageHeading';import SkillsGrid from '@/components/SkillsGrid';export default function Skills(){return <><PageHeading title="Technical" accent="Skills" subtitle="Select a category, then click a skill to see its practical applications."/><SkillsGrid/></>}

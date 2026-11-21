@@ -1,0 +1,13 @@
+pipeline {
+  agent any
+  tools { nodejs 'NodeJS20' }
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+    stage('Install') { steps { sh 'npm ci' } }
+    stage('Build') { steps { sh 'npm run build' } }
+    stage('Docker Image (optional)') { when { expression { return env.BUILD_DOCKER == 'true' } } steps { sh 'docker build -t niranjan-portfolio:${BUILD_NUMBER} .' } }
+  }
+}
+// Configure NodeJS20 in Jenkins Global Tool Configuration.
+// Commit package-lock.json after npm install to enable npm ci.
+// On Windows agents replace sh with bat.
