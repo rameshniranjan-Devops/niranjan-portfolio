@@ -1251,3 +1251,61 @@ body::before {
   fill: #e2fbff;
 }
 
+/* =========================================
+   LINKEDIN BRAND ICON
+========================================= */
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #0a66c2;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.linkedin-link:hover {
+  transform: translateY(-3px);
+  color: #0077b5;
+}
+
+/* Preserve the official blue icon in both themes */
+[data-theme="day"] .linkedin-link,
+[data-theme="night"] .linkedin-link {
+  color: #0a66c2;
+}
+
+/* =========================================
+   GITHUB ICON - DAY AND NIGHT
+========================================= */
+
+.github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+.github-link:hover {
+  transform: translateY(-3px);
+}
+
+/* Day Mode - Black GitHub logo */
+[data-theme="day"] .github-link {
+  color: #050505;
+}
+
+/* Night Mode - White GitHub logo */
+[data-theme="night"] .github-link {
+  color: #ffffff;
+}
+
+/* LinkedIn remains blue in both modes */
+[data-theme="day"] .linkedin-link,
+[data-theme="night"] .linkedin-link {
+  color: #0a66c2;
+}
+

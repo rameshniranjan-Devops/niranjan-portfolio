@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 import {
   Code2,
   Github,
@@ -68,30 +69,27 @@ export default function Nav() {
                 </Link>
               );
             })}
-          </div>
+			<div className="flex items-center gap-4">
+			  <a
+				href="https://www.linkedin.com/in/niranjan-ramesh-290192/"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="LinkedIn profile"
+				className="linkedin-link"
+			  >
+				<FaLinkedin size={27} />
+			  </a>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-3">
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="social-link"
-              >
-                <Linkedin size={21} />
-              </a>
-
-              <a
-                href="https://github.com/rameshniranjan-Devops"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="social-link"
-              >
-                <Github size={21} />
-              </a>
-            </div>
+			  <a
+				href="https://github.com/rameshniranjan-Devops"
+				target="_blank"
+				rel="noopener noreferrer"
+				aria-label="GitHub profile"
+				className="github-link"
+			  >
+				<FaGithub size={28} />
+			  </a>
+			</div>
 
             <ThemeToggle />
 
