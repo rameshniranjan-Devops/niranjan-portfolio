@@ -1,1 +1,130 @@
-export default function InfinityGraphic(){return <div className="relative w-full aspect-[1.7] max-w-[620px] mx-auto"><div className="absolute inset-0 blur-[75px] bg-blue-600/20 rounded-full"/><svg viewBox="0 0 620 360" className="relative w-full h-full" role="img" aria-label="Glowing DevOps and DevSecOps infinity lifecycle"><defs><linearGradient id="loop" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c73aff"/><stop offset=".46" stopColor="#2464ff"/><stop offset=".75" stopColor="#03d9ff"/><stop offset="1" stopColor="#8c39ff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><path d="M310 180 C235 35 65 25 65 180 S235 325 310 180 S555 35 555 180 S385 325 310 180" stroke="url(#loop)" strokeWidth="54" fill="none" opacity=".32" filter="url(#glow)"/><path d="M310 180 C235 35 65 25 65 180 S235 325 310 180 S555 35 555 180 S385 325 310 180" stroke="url(#loop)" strokeWidth="46" fill="none" opacity=".9"/><g fill="#fff" fontFamily="Arial" textAnchor="middle"><text x="183" y="184" fontSize="30" fontWeight="bold">DevOps</text><text x="435" y="184" fontSize="27" fontWeight="bold">DevSecOps</text><text x="180" y="66" fontSize="17">Plan · Code</text><text x="180" y="302" fontSize="17">Build · Test</text><text x="440" y="66" fontSize="17">Release · Deploy</text><text x="440" y="302" fontSize="17">Secure · Monitor</text></g></svg></div>}
+
+"use client";
+
+import { motion } from "framer-motion";
+
+const infinityPath = `
+  M 400 200
+  C 310 70, 220 70, 155 115
+  C 55 185, 105 315, 205 315
+  C 300 315, 345 225, 400 200
+  C 455 175, 500 85, 595 85
+  C 695 85, 745 215, 645 285
+  C 580 330, 490 330, 400 200
+`;
+
+export default function Infinity() {
+  return (
+    <motion.div
+      className="relative mx-auto w-full max-w-[780px]"
+      whileHover={{ scale: 1.04 }}
+      transition={{ duration: 0.4 }}
+    >
+      <svg
+        viewBox="0 0 800 400"
+        className="h-auto w-full overflow-visible"
+        role="img"
+        aria-label="Animated DevOps and DevSecOps infinity loop"
+      >
+        <defs>
+          <linearGradient
+            id="infinityGradient"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="100%"
+          >
+            <stop offset="0%" stopColor="#A855F7" />
+            <stop offset="35%" stopColor="#4F46E5" />
+            <stop offset="65%" stopColor="#06B6D4" />
+            <stop offset="100%" stopColor="#2563EB" />
+          </linearGradient>
+
+          <filter id="infinityGlow" x="-50%" y="-50%"
+            width="200%" height="200%">
+            <feGaussianBlur stdDeviation="10" />
+          </filter>
+        </defs>
+
+        {/* Outer neon glow */}
+        <path
+          d={infinityPath}
+          fill="none"
+          stroke="#06B6D4"
+          strokeWidth="75"
+          opacity="0.25"
+          filter="url(#infinityGlow)"
+        />
+
+        {/* Main infinity ribbon */}
+        <path
+          d={infinityPath}
+          fill="none"
+          stroke="url(#infinityGradient)"
+          strokeWidth="62"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Moving light */}
+        <motion.path
+          d={infinityPath}
+          fill="none"
+          stroke="#FFFFFF"
+          strokeWidth="7"
+          strokeLinecap="round"
+          strokeDasharray="35 965"
+          initial={{ pathLength: 1 }}
+          animate={{ strokeDashoffset: [0, -1000] }}
+          transition={{
+            duration: 6,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          style={{
+            filter: "drop-shadow(0 0 10px #22D3EE)",
+          }}
+        />
+
+        {/* DevOps text */}
+        <motion.text
+          x="210"
+          y="205"
+          textAnchor="middle"
+          fill="white"
+          fontSize="37"
+          fontWeight="bold"
+          animate={{ opacity: [1, 0.75, 1] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        >
+          DevOps
+        </motion.text>
+
+        {/* DevSecOps text */}
+        <motion.text
+          x="590"
+          y="205"
+          textAnchor="middle"
+          fill="white"
+          fontSize="35"
+          fontWeight="bold"
+          animate={{ opacity: [1, 0.75, 1] }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            delay: 1,
+          }}
+        >
+          DevSecOps
+        </motion.text>
+
+        <g fill="#E2E8F0" fontSize="18" textAnchor="middle">
+          <text x="205" y="65">Plan · Code</text>
+          <text x="205" y="370">Build · Test</text>
+          <text x="595" y="65">Release · Deploy</text>
+          <text x="595" y="370">Secure · Monitor</text>
+        </g>
+      </svg>
+    </motion.div>
+  );
+}
