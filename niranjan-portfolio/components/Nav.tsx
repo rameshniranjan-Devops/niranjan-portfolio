@@ -3,91 +3,137 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
+import {
+  Menu,
+  X,
+  Code2,
+  Linkedin,
+  Github,
+} from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
-const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "About", href: "/about" },
-  { name: "Skills", href: "/skills" },
-  { name: "Experience", href: "/experience" },
-  { name: "Projects", href: "/projects" },
-  { name: "Certifications", href: "/certifications" },
-  { name: "Resume", href: "/resume" },
-  { name: "Contact", href: "/contact" },
+const items = [
+  ["/", "Home"],
+  ["/about", "About"],
+  ["/skills", "Skills"],
+  ["/experience", "Experience"],
+  ["/projects", "Projects"],
+  ["/certifications", "Certifications"],
+  ["/resume", "Resume"],
+  ["/contact", "Contact"],
 ];
 
-export default function NavLinks() {
-  const pathname = usePathname();
+export default function Nav() {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
 
   return (
-    <nav
-      aria-label="Main navigation"
-      className="flex flex-wrap items-center gap-2"
+    <header
+      className="
+        portfolio-header
+        sticky top-0 z-50
+        border-b border-cyan-400/20
+        bg-[#071322]/90
+        backdrop-blur-xl
+      "
     >
-      {navLinks.map((item) => {
-        const isActive =
-          pathname === item.href ||
-          (item.href !== "/" &&
-            pathname.startsWith(`${item.href}/`));
+      <nav className="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between gap-5">
+        {/* Portfolio logo and name */}
+        <Link
+          href="/"
+          className="flex items-center gap-3 shrink-0"
+        >
+          <Code2 className="text-cyan-400" size={35} />
 
-        return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={isActive ? "page" : undefined}
-            className={`
-              group relative inline-flex items-center
-              justify-center overflow-hidden
-              rounded-xl px-4 py-2
-              text-sm font-semibold
-              transition-all duration-300 ease-out
+          <span>
+            <b className="text-lg md:text-xl">
+              Niranjan{" "}
+              <span className="text-cyan-400">
+                Ramesh
+              </span>
+            </b>
 
-              hover:-translate-y-0.5
-              hover:scale-105
-              hover:bg-cyan-400/15
-              hover:text-cyan-300
-              hover:ring-1
-              hover:ring-cyan-400/60
-              hover:shadow-[0_0_25px_rgba(34,211,238,0.35)]
+            <small className="block text-slate-300 text-[10px] md:text-xs">
+              DevOps | DevSecOps | Release Engineer
+            </small>
+          </span>
+        </Link>
 
-              focus-visible:outline
-              focus-visible:outline-2
-              focus-visible:outline-offset-2
-              focus-visible:outline-cyan-400
-
-              motion-reduce:transform-none
-              motion-reduce:transition-none
-
-              ${
-                isActive
-                  ? "bg-cyan-400/15 text-cyan-300 ring-1 ring-cyan-400/50"
-                  : "text-slate-200"
+        {/* Desktop navigation links */}
+        <div className="hidden xl:flex gap-1 items-center">
+          {items.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              className={
+                "px-3 py-2 rounded-lg text-sm hover:text-cyan-300 " +
+                (path === href
+                  ? "border border-cyan-400 text-cyan-300"
+                  : "text-slate-200")
               }
-            `}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Right-side controls */}
+        <div className="ml-auto flex items-center gap-3">
+          {/* Social media icons */}
+          <div className="hidden md:flex gap-3 items-center">
+            <a
+              aria-label="LinkedIn"
+              href="https://www.linkedin.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-cyan-300 transition-colors"
+            >
+              <Linkedin size={19} />
+            </a>
+
+            <a
+              aria-label="GitHub"
+              href="https://github.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="hover:text-cyan-300 transition-colors"
+            >
+              <Github size={19} />
+            </a>
+          </div>
+
+          {/* Dark / Night mode switcher */}
+          <ThemeToggle />
+
+          {/* Mobile menu button */}
+          <button
+            type="button"
+            className="xl:hidden text-slate-200 hover:text-cyan-300"
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
           >
-            <span className="relative z-10">
-              {item.name}
-            </span>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+      </nav>
 
-            <span
-              aria-hidden="true"
-              className={`
-                pointer-events-none absolute
-                bottom-0 left-1/2 h-[2px]
-                -translate-x-1/2
-                rounded-full bg-cyan-400
-                shadow-[0_0_12px_rgba(34,211,238,0.8)]
-                transition-all duration-300
-
-                ${
-                  isActive
-                    ? "w-3/4"
-                    : "w-0 group-hover:w-3/4"
-                }
-              `}
-            />
-          </Link>
-        );
-      })}
-    </nav>
+      {/* Mobile navigation */}
+      {open && (
+        <div className="xl:hidden grid grid-cols-2 sm:grid-cols-4 gap-2 p-4 border-t border-slate-700">
+          {items.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              className="p-3 rounded bg-white/5 hover:bg-cyan-400/10 hover:text-cyan-300 transition-colors"
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      )}
+    </header>
   );
 }

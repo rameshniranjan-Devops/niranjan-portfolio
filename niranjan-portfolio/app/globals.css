@@ -1,2 +1,293 @@
-@tailwind base;@tailwind components;@tailwind utilities;
-:root{color-scheme:dark}html{scroll-behavior:smooth}body{background:#050b19;color:#edf6ff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 75% 12%,#142c6c99,transparent 48%),radial-gradient(ellipse at 8% 65%,#37134e88,transparent 48%),linear-gradient(#050b19,#061324)}.glass{background:linear-gradient(135deg,#15223ba8,#0a1729cc);border:1px solid #4b739055;box-shadow:0 8px 36px #0005;backdrop-filter:blur(16px)}.glow{box-shadow:0 0 24px #00d5ff22}.gradient-text{background:linear-gradient(90deg,#11dcf7,#b75aff,#60b8ff);color:transparent;background-clip:text}.btn-primary{background:linear-gradient(100deg,#0fe4f4,#03bde8);color:#001020;font-weight:800;border-radius:12px;padding:14px 22px;display:inline-flex;align-items:center;gap:9px;transition:transform .2s}.btn-primary:hover{transform:translateY(-3px)}.btn-secondary{border:1px solid #b5d9e9;border-radius:12px;padding:13px 20px;font-weight:700;display:inline-flex;gap:9px;align-items:center}.btn-secondary:hover{background:#ffffff14}.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.04em}.card-hover{transition:transform .25s,border-color .25s,box-shadow .25s}.card-hover:hover{transform:translateY(-6px);border-color:#21d9f7;box-shadow:0 12px 38px #04d7f722}.mesh{background-image:radial-gradient(#16a6ff44 1px,transparent 1px);background-size:19px 19px;mask-image:linear-gradient(90deg,transparent,#000,transparent)}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================
+   GLOBAL SETTINGS
+========================================= */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #050b19;
+  color: #edf6ff;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  transition: background-color 0.35s ease;
+}
+
+/* =========================================
+   EXISTING BACKGROUND GRADIENT
+========================================= */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 75% 12%,
+      #142c6c99,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 8% 65%,
+      #37134e88,
+      transparent 48%
+    ),
+    linear-gradient(#050b19, #061324);
+
+  transition: background 0.35s ease;
+}
+
+/* =========================================
+   EXISTING GLASS EFFECT
+========================================= */
+
+.glass {
+  background: linear-gradient(
+    135deg,
+    #15223ba8,
+    #0a1729cc
+  );
+
+  border: 1px solid #4b739055;
+  box-shadow: 0 8px 36px #0005;
+  backdrop-filter: blur(16px);
+
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* =========================================
+   EXISTING GLOW EFFECT
+========================================= */
+
+.glow {
+  box-shadow: 0 0 24px #00d5ff22;
+}
+
+/* =========================================
+   EXISTING GRADIENT TEXT
+========================================= */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #11dcf7,
+    #b75aff,
+    #60b8ff
+  );
+
+  color: transparent;
+  background-clip: text;
+}
+
+/* =========================================
+   EXISTING PRIMARY BUTTON
+========================================= */
+
+.btn-primary {
+  background: linear-gradient(
+    100deg,
+    #0fe4f4,
+    #03bde8
+  );
+
+  color: #001020;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 14px 22px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   EXISTING SECONDARY BUTTON
+========================================= */
+
+.btn-secondary {
+  border: 1px solid #b5d9e9;
+  border-radius: 12px;
+  padding: 13px 20px;
+  font-weight: 700;
+
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.btn-secondary:hover {
+  background: #ffffff14;
+}
+
+/* =========================================
+   EXISTING SECTION TITLE
+========================================= */
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* =========================================
+   EXISTING CARD HOVER EFFECT
+========================================= */
+
+.card-hover {
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: #21d9f7;
+  box-shadow: 0 12px 38px #04d7f722;
+}
+
+/* =========================================
+   EXISTING MESH BACKGROUND
+========================================= */
+
+.mesh {
+  background-image: radial-gradient(
+    #16a6ff44 1px,
+    transparent 1px
+  );
+
+  background-size: 19px 19px;
+
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000,
+    transparent
+  );
+}
+
+/* =========================================
+   DARK MODE - ORIGINAL WEBSITE DESIGN
+========================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body {
+  background: #050b19;
+}
+
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(
+      ellipse at 75% 12%,
+      #142c6c99,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 8% 65%,
+      #37134e88,
+      transparent 48%
+    ),
+    linear-gradient(#050b19, #061324);
+}
+
+/* =========================================
+   NIGHT MODE - DEEP BLACK DESIGN
+========================================= */
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+}
+
+[data-theme="night"] body {
+  background: #02040b;
+  color: #e6f1ff;
+}
+
+/* Deeper black with subtle blue/purple glow */
+
+[data-theme="night"] body::before {
+  background:
+    radial-gradient(
+      ellipse at 75% 12%,
+      #0b1b3b88,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 8% 65%,
+      #180d2d66,
+      transparent 48%
+    ),
+    linear-gradient(#02040b, #050915);
+}
+
+/* Night mode glass cards */
+
+[data-theme="night"] .glass {
+  background: linear-gradient(
+    135deg,
+    rgba(9, 17, 33, 0.92),
+    rgba(3, 8, 18, 0.96)
+  );
+
+  border-color: rgba(58, 91, 119, 0.3);
+
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Night mode navigation */
+
+[data-theme="night"] .portfolio-header {
+  background: rgba(2, 6, 16, 0.95);
+  border-color: rgba(34, 211, 238, 0.12);
+}
+
+/* Night mode glow */
+
+[data-theme="night"] .glow {
+  box-shadow: 0 0 20px rgba(0, 213, 255, 0.12);
+}
+
+/* Night mode mesh */
+
+[data-theme="night"] .mesh {
+  background-image: radial-gradient(
+    rgba(22, 166, 255, 0.16) 1px,
+    transparent 1px
+  );
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body::before,
+  .glass {
+    transition: none;
+  }
+}

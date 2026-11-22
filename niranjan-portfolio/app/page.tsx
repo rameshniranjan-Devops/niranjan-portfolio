@@ -1,6 +1,6 @@
 
 import Link from "next/link";
-
+import { Space_Grotesk } from "next/font/google";
 import {
   ArrowRight,
   Download,
@@ -15,6 +15,12 @@ import InfinityGraphic from "@/components/Infinity";
 import Reveal from "@/components/Reveal";
 
 import { highlights, projects } from "@/lib/data";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
 
 export default function Home() {
   const icons = [
@@ -41,17 +47,33 @@ export default function Home() {
             Hi, I&apos;m
           </div>
 
-          <h1
-            className="
-              text-5xl md:text-6xl
-              font-extrabold tracking-tight
-            "
-          >
-            Niranjan{" "}
-            <span className="text-cyan-400">
-              Ramesh
-            </span>
-          </h1>
+          
+		<h1
+		  className={`
+			${spaceGrotesk.className}
+			text-5xl md:text-6xl lg:text-7xl
+			font-bold
+			tracking-[-0.045em]
+			leading-[1.15]
+		  `}
+		>
+		  <span
+			className="
+			  inline-block
+			  bg-gradient-to-r
+			  from-[#D6E5F4]
+			  via-[#FFFFFF]
+			  via-[#E7F7FF]
+			  to-[#22D3EE]
+			  bg-clip-text
+			  text-transparent
+			  drop-shadow-[0_0_18px_rgba(34,211,238,0.20)]
+			"
+		  >
+			Niranjan Ramesh
+		  </span>
+		</h1>
+
 
           <h2
             className="

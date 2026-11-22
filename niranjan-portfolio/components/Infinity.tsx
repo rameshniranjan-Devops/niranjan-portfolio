@@ -1,7 +1,7 @@
 
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const infinityPath = `
   M 400 200
@@ -13,11 +13,15 @@ const infinityPath = `
   C 580 330, 490 330, 400 200
 `;
 
-export default function Infinity() {
+export default function InfinityGraphic() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <motion.div
       className="relative mx-auto w-full max-w-[780px]"
-      whileHover={{ scale: 1.04 }}
+      whileHover={
+        reduceMotion ? undefined : { scale: 1.04 }
+      }
       transition={{ duration: 0.4 }}
     >
       <svg
@@ -27,6 +31,7 @@ export default function Infinity() {
         aria-label="Animated DevOps and DevSecOps infinity loop"
       >
         <defs>
+          {/* Original gradient */}
           <linearGradient
             id="infinityGradient"
             x1="0%"
@@ -40,9 +45,26 @@ export default function Infinity() {
             <stop offset="100%" stopColor="#2563EB" />
           </linearGradient>
 
-          <filter id="infinityGlow" x="-50%" y="-50%"
-            width="200%" height="200%">
+          {/* Infinity glow */}
+          <filter
+            id="infinityGlow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+          >
             <feGaussianBlur stdDeviation="10" />
+          </filter>
+
+          {/* Moving ball glow */}
+          <filter
+            id="movingLightGlow"
+            x="-200%"
+            y="-200%"
+            width="500%"
+            height="500%"
+          >
+            <feGaussianBlur stdDeviation="5" />
           </filter>
         </defs>
 
@@ -66,49 +88,89 @@ export default function Infinity() {
           strokeLinejoin="round"
         />
 
-        {/* Moving light */}
-        <motion.path
-          d={infinityPath}
-          fill="none"
-          stroke="#FFFFFF"
-          strokeWidth="7"
-          strokeLinecap="round"
-          strokeDasharray="35 965"
-          initial={{ pathLength: 1 }}
-          animate={{ strokeDashoffset: [0, -1000] }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "linear",
-          }}
-          style={{
-            filter: "drop-shadow(0 0 10px #22D3EE)",
-          }}
-        />
+        {/* Animated glowing ball */}
+        {!reduceMotion && (
+          <g>
+            {/* Outer glow */}
+            <circle
+              r="17"
+              fill="#22D3EE"
+              opacity="0.65"
+              filter="url(#movingLightGlow)"
+            >
+              <animateMotion
+                dur="5s"
+                repeatCount="indefinite"
+                path={infinityPath}
+              />
+            </circle>
 
-        {/* DevOps text */}
+            {/* Cyan halo */}
+            <circle
+              r="11"
+              fill="#67E8F9"
+              opacity="0.5"
+            >
+              <animateMotion
+                dur="5s"
+                repeatCount="indefinite"
+                path={infinityPath}
+              />
+            </circle>
+
+            {/* White center */}
+            <circle
+              r="6"
+              fill="#FFFFFF"
+              style={{
+                filter: "drop-shadow(0 0 8px #22D3EE)",
+              }}
+            >
+              <animateMotion
+                dur="5s"
+                repeatCount="indefinite"
+                path={infinityPath}
+              />
+            </circle>
+          </g>
+        )}
+
+        {/* DevOps - centered inside left loop */}
         <motion.text
-          x="210"
+          x="205"
           y="205"
           textAnchor="middle"
-          fill="white"
-          fontSize="37"
+          dominantBaseline="middle"
+          fill="#FFFFFF"
+          fontSize="29"
           fontWeight="bold"
-          animate={{ opacity: [1, 0.75, 1] }}
-          transition={{ duration: 3, repeat: Infinity }}
+          animate={
+            reduceMotion
+              ? undefined
+              : { opacity: [1, 0.85, 1] }
+          }
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+          }}
         >
           DevOps
         </motion.text>
 
-        {/* DevSecOps text */}
+        {/* DevSecOps - centered inside right loop */}
         <motion.text
-          x="590"
+          x="585"
           y="205"
           textAnchor="middle"
-          fill="white"
-          fontSize="35"
+          dominantBaseline="middle"
+          fill="#FFFFFF"
+          fontSize="27"
           fontWeight="bold"
-          animate={{ opacity: [1, 0.75, 1] }}
+          animate={
+            reduceMotion
+              ? undefined
+              : { opacity: [1, 0.85, 1] }
+          }
           transition={{
             duration: 3,
             repeat: Infinity,
@@ -117,13 +179,6 @@ export default function Infinity() {
         >
           DevSecOps
         </motion.text>
-
-        <g fill="#E2E8F0" fontSize="18" textAnchor="middle">
-          <text x="205" y="65">Plan · Code</text>
-          <text x="205" y="370">Build · Test</text>
-          <text x="595" y="65">Release · Deploy</text>
-          <text x="595" y="370">Secure · Monitor</text>
-        </g>
       </svg>
     </motion.div>
   );
