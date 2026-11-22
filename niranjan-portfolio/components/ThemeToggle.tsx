@@ -2,63 +2,66 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Moon, MoonStar } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 
-type Theme = "dark" | "night";
+type Theme = "day" | "night";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("day");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const current =
-      document.documentElement.dataset.theme === "night"
-        ? "night"
-        : "dark";
+      document.documentElement.getAttribute("data-theme");
 
-    setTheme(current);
+    setTheme(current === "night" ? "night" : "day");
+    setMounted(true);
   }, []);
 
-  function changeTheme() {
-    const next = theme === "dark" ? "night" : "dark";
+  function toggleTheme() {
+    const next: Theme =
+      theme === "day" ? "night" : "day";
 
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
+    document.documentElement.setAttribute(
+      "data-theme",
+      next
+    );
+
+    document.documentElement.style.colorScheme =
+      next === "night" ? "dark" : "light";
 
     try {
       localStorage.setItem("portfolio-theme", next);
     } catch {
-      // Theme still works when storage is unavailable.
+      // Theme still changes if storage is unavailable.
     }
+
+    setTheme(next);
   }
 
   return (
     <button
       type="button"
-      onClick={changeTheme}
-      aria-label={`Switch to ${
-        theme === "dark" ? "night" : "dark"
-      } mode`}
-      title={`Current theme: ${theme}`}
-      className="
-        flex shrink-0 items-center gap-2
-        rounded-xl border border-cyan-400/30
-        bg-slate-800/50 px-3 py-2
-        text-sm font-medium text-slate-200
-        transition-all duration-300
-        hover:border-cyan-400
-        hover:bg-cyan-400/10
-        hover:text-cyan-300
-      "
+      onClick={toggleTheme}
+      className="theme-toggle"
+      aria-label={
+        mounted
+          ? `Switch to ${theme === "day" ? "Night" : "Day"} Mode`
+          : "Toggle theme"
+      }
+      suppressHydrationWarning
     >
-      {theme === "dark" ? (
-        <Moon size={18} />
+      {mounted && theme === "night" ? (
+        <>
+          <Moon size={20} />
+          <span>Night</span>
+        </>
       ) : (
-        <MoonStar size={18} />
+        <>
+          <Sun size={20} />
+          <span>Day</span>
+        </>
       )}
-
-      <span className="hidden sm:inline">
-        {theme === "dark" ? "Dark" : "Night"}
-      </span>
     </button>
   );
 }

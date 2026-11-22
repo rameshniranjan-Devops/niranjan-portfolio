@@ -1,7 +1,12 @@
 
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import {
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+
+import { useId } from "react";
 
 const infinityPath = `
   M 400 200
@@ -16,11 +21,21 @@ const infinityPath = `
 export default function InfinityGraphic() {
   const reduceMotion = useReducedMotion();
 
+  // Unique IDs prevent SVG gradient/filter conflicts
+  // if the component appears more than once.
+  const id = useId().replace(/:/g, "");
+
+  const gradientId = `infinityGradient-${id}`;
+  const glowId = `infinityGlow-${id}`;
+  const lightGlowId = `movingLightGlow-${id}`;
+
   return (
     <motion.div
       className="relative mx-auto w-full max-w-[780px]"
       whileHover={
-        reduceMotion ? undefined : { scale: 1.04 }
+        reduceMotion
+          ? undefined
+          : { scale: 1.04 }
       }
       transition={{ duration: 0.4 }}
     >
@@ -31,23 +46,38 @@ export default function InfinityGraphic() {
         aria-label="Animated DevOps and DevSecOps infinity loop"
       >
         <defs>
-          {/* Original gradient */}
+          {/* Original purple-blue-cyan gradient */}
           <linearGradient
-            id="infinityGradient"
+            id={gradientId}
             x1="0%"
             y1="0%"
             x2="100%"
             y2="100%"
           >
-            <stop offset="0%" stopColor="#A855F7" />
-            <stop offset="35%" stopColor="#4F46E5" />
-            <stop offset="65%" stopColor="#06B6D4" />
-            <stop offset="100%" stopColor="#2563EB" />
+            <stop
+              offset="0%"
+              stopColor="#A855F7"
+            />
+
+            <stop
+              offset="35%"
+              stopColor="#4F46E5"
+            />
+
+            <stop
+              offset="65%"
+              stopColor="#06B6D4"
+            />
+
+            <stop
+              offset="100%"
+              stopColor="#2563EB"
+            />
           </linearGradient>
 
           {/* Infinity glow */}
           <filter
-            id="infinityGlow"
+            id={glowId}
             x="-50%"
             y="-50%"
             width="200%"
@@ -58,7 +88,7 @@ export default function InfinityGraphic() {
 
           {/* Moving ball glow */}
           <filter
-            id="movingLightGlow"
+            id={lightGlowId}
             x="-200%"
             y="-200%"
             width="500%"
@@ -75,14 +105,14 @@ export default function InfinityGraphic() {
           stroke="#06B6D4"
           strokeWidth="75"
           opacity="0.25"
-          filter="url(#infinityGlow)"
+          filter={`url(#${glowId})`}
         />
 
         {/* Main infinity ribbon */}
         <path
           d={infinityPath}
           fill="none"
-          stroke="url(#infinityGradient)"
+          stroke={`url(#${gradientId})`}
           strokeWidth="62"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -96,7 +126,7 @@ export default function InfinityGraphic() {
               r="17"
               fill="#22D3EE"
               opacity="0.65"
-              filter="url(#movingLightGlow)"
+              filter={`url(#${lightGlowId})`}
             >
               <animateMotion
                 dur="5s"
@@ -123,7 +153,8 @@ export default function InfinityGraphic() {
               r="6"
               fill="#FFFFFF"
               style={{
-                filter: "drop-shadow(0 0 8px #22D3EE)",
+                filter:
+                  "drop-shadow(0 0 8px #22D3EE)",
               }}
             >
               <animateMotion
@@ -135,19 +166,21 @@ export default function InfinityGraphic() {
           </g>
         )}
 
-        {/* DevOps - centered inside left loop */}
+        {/* DevOps - left loop */}
         <motion.text
+          className="infinity-label"
           x="205"
           y="205"
           textAnchor="middle"
           dominantBaseline="middle"
-          fill="#FFFFFF"
           fontSize="29"
           fontWeight="bold"
           animate={
             reduceMotion
               ? undefined
-              : { opacity: [1, 0.85, 1] }
+              : {
+                  opacity: [1, 0.85, 1],
+                }
           }
           transition={{
             duration: 3,
@@ -157,19 +190,21 @@ export default function InfinityGraphic() {
           DevOps
         </motion.text>
 
-        {/* DevSecOps - centered inside right loop */}
+        {/* DevSecOps - right loop */}
         <motion.text
+          className="infinity-label"
           x="585"
           y="205"
           textAnchor="middle"
           dominantBaseline="middle"
-          fill="#FFFFFF"
           fontSize="27"
           fontWeight="bold"
           animate={
             reduceMotion
               ? undefined
-              : { opacity: [1, 0.85, 1] }
+              : {
+                  opacity: [1, 0.85, 1],
+                }
           }
           transition={{
             duration: 3,
