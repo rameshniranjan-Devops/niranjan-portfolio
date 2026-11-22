@@ -1,6 +1,78 @@
-.next/
-node_modules/
-.env
-.env.local
+
+# ==========================================
+# Niranjan Portfolio - Git Ignore
+# Next.js / React / Tailwind / Vercel
+# ==========================================
+
+# Dependencies
+/node_modules/
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build output
+/.next/
+/out/
+
+# Production build output
+/build/
+/dist/
+
+# Vercel local configuration
+/.vercel/
+
+# Turbopack and other caches
+/.turbo/
+*.tsbuildinfo
+.eslintcache
+.cache/
+
+# Testing and coverage
+/coverage/
+.nyc_output/
+
+# Debug and error logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 *.log
+
+# Local environment files
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Operating system files
 .DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE and editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*~
+
+# Local deployment artifacts
+*.zip
+*.tar
+*.tar.gz
