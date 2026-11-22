@@ -1,1 +1,32 @@
-export default function PageHeading({title,accent,subtitle}:{title:string,accent:string,subtitle:string}){return <div className="text-center pt-16 pb-10"><h1 className="section-title">{title} <span className="text-cyan-400">{accent}</span></h1><p className="text-slate-300 max-w-2xl mx-auto mt-4">{subtitle}</p></div>}
+
+type PageHeadingProps = {
+  title: string;
+  accent: string;
+  subtitle: string;
+};
+
+export default function PageHeading({
+  title,
+  accent,
+  subtitle,
+}: PageHeadingProps) {
+  return (
+    <header className="page-heading text-center pt-14 md:pt-16 pb-10">
+      <h1 className="section-title">
+        {title}{" "}
+        <span className="page-heading-accent">
+          {accent}
+        </span>
+      </h1>
+
+      <div
+        className="page-heading-underline mx-auto mt-4 h-1 w-20 rounded-full"
+        aria-hidden="true"
+      />
+
+      <p className="page-heading-subtitle max-w-2xl mx-auto mt-5 leading-relaxed">
+        {subtitle}
+      </p>
+    </header>
+  );
+}

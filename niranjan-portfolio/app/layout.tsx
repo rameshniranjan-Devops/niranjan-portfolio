@@ -1,1 +1,53 @@
-import './globals.css';import Nav from '@/components/Nav';import type {Metadata} from 'next';export const metadata:Metadata={title:'Niranjan Ramesh | DevOps & DevSecOps Engineer',description:'Portfolio showcasing DevOps, DevSecOps, CI/CD, Oracle migrations and release engineering.'};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body><Nav/><main className="max-w-7xl mx-auto px-5">{children}</main><footer className="text-center text-sm text-slate-400 border-t border-slate-700/50 py-7 mt-16">© {new Date().getFullYear()} Niranjan Ramesh · Built with Next.js, TypeScript and Tailwind CSS</footer></body></html>}
+
+import type { Metadata } from "next";
+import "./globals.css";
+import Nav from "@/components/Nav";
+
+export const metadata: Metadata = {
+  title: "Niranjan Ramesh | DevOps & DevSecOps Engineer",
+  description:
+    "Portfolio of Niranjan Ramesh — DevOps, DevSecOps, CI/CD automation, release engineering and Oracle modernization.",
+};
+
+const themeScript = `
+(function () {
+  try {
+    var saved = localStorage.getItem("portfolio-theme");
+    var theme = saved === "night" ? "night" : "day";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.style.colorScheme =
+      theme === "night" ? "dark" : "light";
+  } catch (e) {
+    document.documentElement.setAttribute("data-theme", "day");
+  }
+})();
+`;
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" data-theme="day" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: themeScript }}
+        />
+      </head>
+
+      <body className="portfolio-body min-h-screen">
+        <Nav />
+
+        <main className="max-w-7xl mx-auto px-5">
+          {children}
+        </main>
+
+        <footer className="portfolio-footer mt-20 py-8 text-center text-sm">
+          © {new Date().getFullYear()} Niranjan Ramesh.
+          All rights reserved.
+        </footer>
+      </body>
+    </html>
+  );
+}
