@@ -1309,3 +1309,114 @@ body::before {
   color: #0a66c2;
 }
 
+
+/* =========================================
+   ICON ONLY DAY / NIGHT THEME TOGGLE
+========================================= */
+
+.theme-icon-toggle {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  cursor: pointer;
+
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+.theme-icon-toggle span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-icon-placeholder {
+  width: 26px;
+  height: 26px;
+}
+
+/* DAY MODE */
+
+[data-theme="day"] .theme-icon-toggle {
+  color: #f59e0b;
+  background: linear-gradient(135deg, #ffffff, #fff7df);
+  border: 1px solid #facc15;
+
+  box-shadow:
+    0 3px 12px rgba(245, 158, 11, 0.15),
+    inset 0 0 8px rgba(251, 191, 36, 0.08);
+}
+
+[data-theme="day"] .theme-icon-toggle:hover {
+  box-shadow:
+    0 0 14px rgba(245, 158, 11, 0.35),
+    0 0 26px rgba(251, 191, 36, 0.15);
+}
+
+/* NIGHT MODE */
+
+[data-theme="night"] .theme-icon-toggle {
+  color: #67e8f9;
+  background: linear-gradient(135deg, #101c34, #050b19);
+  border: 1px solid rgba(103, 232, 249, 0.45);
+
+  box-shadow:
+    0 0 12px rgba(34, 211, 238, 0.12),
+    inset 0 0 10px rgba(34, 211, 238, 0.04);
+}
+
+[data-theme="night"] .theme-icon-toggle:hover {
+  box-shadow:
+    0 0 16px rgba(34, 211, 238, 0.35),
+    0 0 28px rgba(34, 211, 238, 0.12);
+}
+
+.theme-icon-toggle:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 639px) {
+  .theme-icon-toggle {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-toggle {
+    transition: none;
+  }
+}
+
+/* Navbar social icon spacing */
+
+.navbar-social-icons {
+  gap: 20px;
+}
+
+@media (min-width: 1280px) {
+  .navbar-social-icons {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 639px) {
+  .navbar-social-icons {
+    gap: 12px;
+  }
+
+  .brand-subtitle {
+    font-size: 10px;
+  }
+}
