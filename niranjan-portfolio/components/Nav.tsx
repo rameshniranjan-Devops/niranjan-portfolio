@@ -4,14 +4,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+
 import { FaLinkedin, FaGithub } from "react-icons/fa";
-import {
-  Code2,
-  Github,
-  Linkedin,
-  Menu,
-  X,
-} from "lucide-react";
+import { Code2, Menu, X } from "lucide-react";
 
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -33,13 +28,21 @@ export default function Nav() {
   return (
     <header className="site-header sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto px-5">
-        <div className="flex items-center justify-between gap-5 min-h-20">
+
+        <div className="flex items-center justify-between gap-4 min-h-20">
+
+          {/* =====================================
+              PORTFOLIO LOGO AND NAME
+          ===================================== */}
           <Link
             href="/"
             className="brand flex items-center gap-3 shrink-0"
             onClick={() => setMenuOpen(false)}
           >
-            <Code2 className="brand-icon" size={34} />
+            <Code2
+              className="brand-icon"
+              size={34}
+            />
 
             <span>
               <strong className="block text-lg leading-tight">
@@ -52,6 +55,9 @@ export default function Nav() {
             </span>
           </Link>
 
+          {/* =====================================
+              DESKTOP NAVIGATION LINKS
+          ===================================== */}
           <div className="hidden xl:flex items-center gap-1">
             {links.map((link) => {
               const active = pathname === link.href;
@@ -60,7 +66,9 @@ export default function Nav() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  aria-current={active ? "page" : undefined}
+                  aria-current={
+                    active ? "page" : undefined
+                  }
                   className={`nav-link ${
                     active ? "nav-link-active" : ""
                   }`}
@@ -69,62 +77,95 @@ export default function Nav() {
                 </Link>
               );
             })}
-			<div className="flex items-center gap-4">
-			  <a
-				href="https://www.linkedin.com/in/niranjan-ramesh-290192/"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="LinkedIn profile"
-				className="linkedin-link"
-			  >
-				<FaLinkedin size={27} />
-			  </a>
+          </div>
 
-			  <a
-				href="https://github.com/rameshniranjan-Devops"
-				target="_blank"
-				rel="noopener noreferrer"
-				aria-label="GitHub profile"
-				className="github-link"
-			  >
-				<FaGithub size={28} />
-			  </a>
-			</div>
+          {/* =====================================
+              SOCIAL ICONS AND THEME TOGGLE
+          ===================================== */}
+          <div className="navbar-social-icons flex items-center gap-5 xl:gap-6 shrink-0">
 
+            {/* LinkedIn */}
+            <a
+              href="https://www.linkedin.com/in/niranjan-ramesh-290192/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="linkedin-link"
+            >
+              <FaLinkedin size={27} />
+            </a>
+
+            {/* GitHub */}
+            <a
+              href="https://github.com/rameshniranjan-Devops"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="github-link"
+            >
+              <FaGithub size={28} />
+            </a>
+
+            {/* Day / Night Theme Toggle */}
             <ThemeToggle />
 
+            {/* Mobile Navigation Button */}
             <button
               type="button"
               className="mobile-menu-button xl:hidden"
-              aria-label="Toggle navigation"
+              aria-label={
+                menuOpen
+                  ? "Close navigation"
+                  : "Open navigation"
+              }
               aria-expanded={menuOpen}
-              onClick={() => setMenuOpen(!menuOpen)}
+              aria-controls="mobile-navigation"
+              onClick={() =>
+                setMenuOpen((previous) => !previous)
+              }
             >
-              {menuOpen ? <X size={24} /> : <Menu size={24} />}
+              {menuOpen ? (
+                <X size={24} />
+              ) : (
+                <Menu size={24} />
+              )}
             </button>
+
           </div>
         </div>
 
+        {/* =====================================
+            MOBILE AND TABLET NAVIGATION
+        ===================================== */}
         {menuOpen && (
-          <div className="mobile-nav xl:hidden pb-5">
+          <div
+            id="mobile-navigation"
+            className="mobile-nav xl:hidden pb-5"
+          >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`nav-link ${
-                    pathname === link.href
-                      ? "nav-link-active"
-                      : ""
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
+              {links.map((link) => {
+                const active = pathname === link.href;
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={
+                      active ? "page" : undefined
+                    }
+                    className={`nav-link ${
+                      active ? "nav-link-active" : ""
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}
+
       </nav>
     </header>
   );
