@@ -55,7 +55,7 @@ export default function Resume() {
 
           {/* Download Resume */}
           <a
-            href="/resume.pdf"
+            href={resumeFile}
             download="Niranjan_Ramesh_Resume.pdf"
             className="btn-primary"
           >
