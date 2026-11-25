@@ -2,6 +2,8 @@ import PageHeading from "@/components/PageHeading";
 import { Download, Eye, FileText } from "lucide-react";
 
 export default function Resume() {
+  const resumeFile = "/Niranjan_Ramesh_Resume.pdf";
+
   return (
     <>
       <PageHeading
@@ -40,7 +42,7 @@ export default function Resume() {
 
           {/* View Resume */}
           <a
-            href="/resume.pdf"
+            href={resumeFile}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2
