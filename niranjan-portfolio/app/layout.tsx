@@ -2,6 +2,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Nav from "@/components/Nav";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "Niranjan Ramesh | DevOps & DevSecOps Engineer",
@@ -30,11 +31,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="day" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: themeScript }}
-        />
-      </head>
+  <head>
+    <Script
+      id="portfolio-theme-init"
+      strategy="beforeInteractive"
+      dangerouslySetInnerHTML={{ __html: themeScript }}
+    />
+  </head>
 
       <body className="portfolio-body min-h-screen">
         <Nav />
