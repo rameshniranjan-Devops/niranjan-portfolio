@@ -78,7 +78,7 @@ export async function PATCH(request: Request) {
       settings[key] = body[key];
     }
 
-    // Publish settings to Vercel Global Config
+    // Publish settings to Upstash Redis
     await writeSettings(settings);
 
     console.info("[Feature Management] Settings published successfully");
@@ -88,13 +88,13 @@ export async function PATCH(request: Request) {
   } catch (error) {
     console.error(
       "[Feature Management] Storage write failed:",
-      error instanceof Error ? error.message : "Unknown error"
+      error instanceof Error ? error.name : "Unknown error"
     );
 
     return reply(
       {
         error:
-          "Storage write failed. Check Vercel configuration and token permissions.",
+          "Storage write failed. Check Redis REST URL and write-token permissions.",
       },
       502
     );

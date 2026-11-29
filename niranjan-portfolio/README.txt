@@ -1,1 +1,5 @@
-Phase 5: copy app, components, config, lib into project root, merging directories. Do not delete existing files. No new dependencies. Keep GLOBAL_CONFIG and existing write credentials. Run npx tsc --noEmit, npm run dev, test admin publish and reload home, npm run build. New flags default off if missing. Theme/resume/contact remain locked pending separate integration. Existing write endpoint retained; live write compatibility not verified. Use separate test storage before production. Simulations do not execute tools. Full project build not performed here.
+Copy the five replacement files into the matching paths in your repository. Do not overwrite .env.local with .env.example.
+Use a dedicated development Redis database and its read/write REST token. Set PORTFOLIO_CONTROL_MODE=admin in .env.local. Preserve auth and contact credentials.
+A missing portfolio_features key uses existing defaults until the first successful publish. Existing Global Config values are not automatically migrated.
+Run npm install, npx tsc --noEmit, npm run dev. Sign in, toggle a workflow, publish, reload the admin and homepage. Run npm run build before committing. Keep production Redis separate.
+The full application and live Redis were not available for integration testing.

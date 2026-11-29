@@ -37,15 +37,15 @@ export default function AdminDashboard({ initial, mode, fallback }: { initial: F
       const response = await fetch("/api/admin/features", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...flags, workflowDuration: speed * 1000 }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Publish failed");
-      setFlags(result.settings); setSaved(result.settings); setSavedSpeed(speed); setMessage("Published. Refresh the homepage after configuration propagates.");
+      setFlags(result.settings); setSaved(result.settings); setSavedSpeed(speed); setMessage("Published to Redis. Refresh the homepage to see the changes.");
     } catch (error) { setMessage(error instanceof Error ? error.message : "Publish failed"); }
     finally { setBusy(false); }
   }
   const enabled = modules.filter(([id]) => flags[id]).length;
   const dirty = modules.some(([id]) => flags[id] !== saved[id]) || speed !== savedSpeed;
   return <section className="pac mt-6" aria-label="Feature management">
-    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="flex items-center gap-2 text-xl font-bold"><SlidersHorizontal size={22}/> Feature Management</h2><span className="pac-tag">{mode === "admin" ? "Live admin mode" : mode === "env" ? "Environment mode" : "Storage unavailable"}</span></div>
-    <p className="pac-muted mt-2 text-sm">{writable ? "Publish changes to the live configuration. Only connected controls are editable." : "Publishing disabled. Check control mode and storage configuration."}</p>
+    <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="flex items-center gap-2 text-xl font-bold"><SlidersHorizontal size={22}/> Feature Management</h2><span className="pac-tag">{mode === "admin" ? "Live admin mode · Redis" : mode === "env" ? "Environment mode" : "Storage unavailable"}</span></div>
+    <p className="pac-muted mt-2 text-sm">{writable ? "Publish changes to the live configuration. Only connected controls are editable." : "Publishing disabled. Check control mode and Redis configuration."}</p>
     <div className="grid grid-cols-3 gap-3 my-5">{[["Total", modules.length],["Enabled", enabled],["Disabled", modules.length-enabled]].map(([label,value]) => <div key={label} className="pac-panel p-3"><div className="text-2xl font-bold">{value}</div><div className="pac-muted text-xs">{label}</div></div>)}</div>
     <div className="flex flex-wrap gap-2 mb-4">{["all","enabled","disabled"].map(f => <button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)} className="pac-button capitalize">{f}</button>)}</div>
     <div className="grid gap-3 sm:grid-cols-2">{modules.filter(([id])=>filter==="all" || flags[id]===(filter==="enabled")).map(([id,title,description,ready])=><div key={id} className="pac-panel flex items-center justify-between gap-3 p-4"><div className="min-w-0"><h3 className="font-semibold">{title}</h3><p className="pac-muted text-xs mt-1">{description}</p>{!canEdit(id) && <p className="pac-muted text-xs mt-1">{ready ? "Existing feature — control pending" : "Planned module"}</p>}</div><button type="button" role="switch" disabled={!writable || busy || (!canEdit(id))} aria-label={title} aria-checked={flags[id]} onClick={()=>setFlags(old=>({...old,[id]:!old[id]}))} className="pac-switch"><span/></button></div>)}</div>
