@@ -1492,3 +1492,25 @@ body::before {
 @keyframes rw-log-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 767px) { .release-workflow .rw-details { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .release-workflow *, .release-workflow *::before, .release-workflow *::after { animation: none !important; transition: none !important; } }
+
+/* Portfolio admin console — scoped */
+.portfolio-admin-icon { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; flex-shrink:0; border:1px solid var(--portfolio-border); border-radius:50%; color:var(--portfolio-text); }
+.portfolio-admin-icon:hover { color:#0891b2; border-color:#22d3ee; }
+.pac { color:#e6f1ff; }
+.pac-muted { color:#aebed2; }
+.pac-panel { background:#101c2d; border:1px solid #334155; border-radius:12px; }
+.pac-tag { background:#263548; padding:5px 10px; border-radius:999px; font-size:12px; }
+.pac-button { display:inline-flex; align-items:center; gap:8px; padding:9px 14px; border:1px solid #475569; border-radius:9px; background:#101c2d; color:#e6f1ff; }
+.pac-button[aria-pressed="true"], .pac-primary { background:#67e8f9; color:#00151d; border-color:#67e8f9; }
+.pac-button:disabled { opacity:.45; cursor:not-allowed; }
+.pac-switch { width:46px; height:26px; flex-shrink:0; border-radius:20px; background:#475569; padding:3px; display:flex; align-items:center; }
+.pac-switch span { width:20px; height:20px; background:white; border-radius:50%; transition:transform .2s; }
+.pac-switch[aria-checked="true"] { background:#059669; }
+.pac-switch[aria-checked="true"] span { transform:translateX(20px); }
+.pac button:focus-visible,.pac select:focus-visible,.portfolio-admin-icon:focus-visible { outline:2px solid #67e8f9; outline-offset:3px; }
+@media(prefers-reduced-motion:reduce){.pac-switch span{transition:none;}}
+
+/* Phase 5 — scoped workflow additions */
+.p5-stack { display:grid; gap:24px; margin-top:28px; }
+.p5-workflow .rw-stage { min-width:0; overflow-wrap:anywhere; }
+.pac-switch:disabled { opacity:.5; cursor:not-allowed; }

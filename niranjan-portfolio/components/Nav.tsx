@@ -8,6 +8,7 @@ import { useState } from "react";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { Code2, Menu, X } from "lucide-react";
 
+import AdminIcon from "@/components/AdminIcon";
 import ThemeToggle from "@/components/ThemeToggle";
 
 const links = [
@@ -108,6 +109,7 @@ export default function Nav() {
 
             {/* Day / Night Theme Toggle */}
             <ThemeToggle />
+            <AdminIcon />
 
             {/* Mobile Navigation Button */}
             <button

@@ -3,9 +3,11 @@ import { ArrowRight, Download, Award, GitBranch, Database, ShieldCheck } from "l
 import Infinity from "@/components/Infinity";
 import SkillsGrid from "@/components/SkillsGrid";
 import Reveal from "@/components/Reveal";
+import WorkflowSection from "@/components/WorkflowSection";
 import ReleaseWorkflow from "@/components/ReleaseWorkflow";
 import { projects } from "@/lib/data";
-import { features } from "@/config/features";
+import { getFeatureState } from "@/lib/feature-manager";
+export const dynamic = "force-dynamic";
 
 const highlights = [
   { value: "4+", label: "Years in DevOps", Icon: Award, color: "highlight-blue" },
@@ -14,12 +16,13 @@ const highlights = [
   { value: "DevSecOps", label: "Security integrated", Icon: ShieldCheck, color: "highlight-orange" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { settings: features } = await getFeatureState();
   return (
     <div className="home-page">
       {/* HERO SECTION */}
       <section className="hero-section pt-10 md:pt-14">
-        <div className="grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-center">
+        <div className={`grid gap-8 items-center ${features.infinityAnimation ? "lg:grid-cols-[1.12fr_0.88fr]" : ""}`}>
           <Reveal>
             <div className="hero-content">
               <p className="hero-intro">Hi, I&apos;m</p>
@@ -37,7 +40,7 @@ export default function HomePage() {
               </div>
             </div>
           </Reveal>
-          <Reveal className="w-full"><div className="hero-infinity"><Infinity /></div></Reveal>
+          {features.infinityAnimation && <Reveal className="w-full"><div className="hero-infinity"><Infinity /></div></Reveal>}
         </div>
       </section>
       {/* CAREER HIGHLIGHTS */}
@@ -54,9 +57,10 @@ export default function HomePage() {
       {/* INTERACTIVE RELEASE WORKFLOW — feature flag */}
       {features.releaseWorkflow && (
         <section className="home-release-workflow mt-16" aria-label="Interactive release workflow">
-          <Reveal><ReleaseWorkflow /></Reveal>
+          <Reveal><ReleaseWorkflow duration={features.workflowDuration} /></Reveal>
         </section>
       )}
+      <WorkflowSection settings={features} />
       {/* TECHNICAL SKILLS PREVIEW */}
       <section className="home-skills mt-16"><SkillsGrid preview /></section>
       {/* FEATURED PROJECTS */}

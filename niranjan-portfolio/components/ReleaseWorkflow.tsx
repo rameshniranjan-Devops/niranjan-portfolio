@@ -14,7 +14,7 @@ const stages = [
 ];
 const last = stages.length - 1;
 
-export default function ReleaseWorkflow() {
+export default function ReleaseWorkflow({ duration = 6000 }: { duration?: number } = {}) {
   const [index, setIndex] = useState(0);
   const [running, setRunning] = useState(false);
   const [completed, setCompleted] = useState(false);
@@ -29,9 +29,9 @@ export default function ReleaseWorkflow() {
       } else {
         setIndex(index + 1);
       }
-    }, 6000);
+    }, duration);
     return () => window.clearTimeout(timer);
-  }, [running, index]);
+  }, [running, index, duration]);
 
   function select(next: number) {
     setRunning(false);
