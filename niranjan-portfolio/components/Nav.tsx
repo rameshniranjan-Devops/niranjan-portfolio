@@ -22,7 +22,7 @@ const links = [
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ themeEnabled = true, resumeEnabled = true }: { themeEnabled?: boolean; resumeEnabled?: boolean }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -60,7 +60,7 @@ export default function Nav() {
               DESKTOP NAVIGATION LINKS
           ===================================== */}
           <div className="hidden xl:flex items-center gap-1">
-            {links.map((link) => {
+            {links.filter(link => resumeEnabled || link.href !== "/resume").map((link) => {
               const active = pathname === link.href;
 
               return (
@@ -108,7 +108,7 @@ export default function Nav() {
             </a>
 
             {/* Day / Night Theme Toggle */}
-            <ThemeToggle />
+            <ThemeToggle enabled={themeEnabled} />
             <AdminIcon />
 
             {/* Mobile Navigation Button */}
@@ -145,7 +145,7 @@ export default function Nav() {
             className="mobile-nav xl:hidden pb-5"
           >
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {links.map((link) => {
+              {links.filter(link => resumeEnabled || link.href !== "/resume").map((link) => {
                 const active = pathname === link.href;
 
                 return (

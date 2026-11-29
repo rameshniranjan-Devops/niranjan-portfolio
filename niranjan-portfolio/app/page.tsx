@@ -17,7 +17,7 @@ const highlights = [
 ];
 
 export default async function HomePage() {
-  const { settings: features } = await getFeatureState();
+  const { settings: features, mode } = await getFeatureState();
   return (
     <div className="home-page">
       {/* HERO SECTION */}
@@ -36,7 +36,7 @@ export default async function HomePage() {
               </p>
               <div className="flex flex-wrap gap-4 mt-8">
                 <Link href="/skills" className="hero-primary-button">Take a Look Inside<ArrowRight size={20} /></Link>
-                <Link href="/resume" className="hero-secondary-button"><Download size={20} />Download Resume</Link>
+                {features.resumeDownload && mode !== "fallback" && <Link href="/resume" className="hero-secondary-button"><Download size={20} />Download Resume</Link>}
               </div>
             </div>
           </Reveal>

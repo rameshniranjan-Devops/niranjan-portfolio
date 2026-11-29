@@ -1,10 +1,14 @@
-//import {NextResponse} from 'next/server';import {Resend} from 'resend';export const runtime='nodejs';export async function POST(request:Request){try{const body=await request.json();const {name,email,message}=body??{};if(typeof name!=='string'||typeof email!=='string'||typeof message!=='string'||!name.trim()||name.length>100||!/^\S+@\S+\.\S+$/.test(email)||email.length>200||!message.trim()||message.length>4000)return NextResponse.json({message:'Please provide a valid name, email and message.'},{status:400});if(!process.env.RESEND_API_KEY||!process.env.CONTACT_TO_EMAIL)return NextResponse.json({message:'Email is not configured yet. Please contact the site owner through LinkedIn.'},{status:503});const resend=new Resend(process.env.RESEND_API_KEY);const safe=(s:string)=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]||c));const {error}=await resend.emails.send({from:process.env.CONTACT_FROM_EMAIL||'Portfolio <onboarding@resend.dev>',to:process.env.CONTACT_TO_EMAIL,replyTo:email,subject:'Portfolio inquiry from '+name.replace(/[\r\n]/g,' '),html:`<h2>Portfolio inquiry</h2><p><b>Name:</b> ${safe(name)}</p><p><b>Email:</b> ${safe(email)}</p><p>${safe(message).replace(/\n/g,'<br>')}</p>`});if(error)return NextResponse.json({message:'Could not send message. Please try again later.'},{status:502});return NextResponse.json({message:'Message sent successfully.'})}catch{return NextResponse.json({message:'Invalid request.'},{status:400})}}
-
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
+import { getFeatureState } from "@/lib/feature-manager";
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
+    const { settings, mode } = await getFeatureState();
+    if (mode === "fallback" || !settings.contactForm) return NextResponse.json({ error: "Contact form is currently unavailable." }, { status: 503 });
     const { name, email, message } = await request.json();
 
     if (

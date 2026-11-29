@@ -1,8 +1,12 @@
 import PageHeading from "@/components/PageHeading";
 import { Download, Eye, FileText } from "lucide-react";
 
-export default function Resume() {
-  const resumeFile = "/Niranjan_Ramesh_Resume.pdf";
+import { getFeatureState } from "@/lib/feature-manager";
+export const dynamic = "force-dynamic";
+export default async function Resume() {
+  const { settings, mode } = await getFeatureState();
+  if (!settings.resumeDownload || mode === "fallback") return <><PageHeading title="My" accent="Resume" subtitle="Resume access is currently unavailable."/><div className="glass rounded-2xl p-10 max-w-2xl mx-auto text-center">Please check back later or contact me through LinkedIn.</div></>;
+  const resumeFile = "/api/resume";
 
   return (
     <>
@@ -57,7 +61,7 @@ export default function Resume() {
 
           {/* Download Resume */}
           <a
-            href={resumeFile}
+            href={`${resumeFile}?download=1`}
             download="Niranjan_Ramesh_Resume.pdf"
             className="btn-primary"
           >

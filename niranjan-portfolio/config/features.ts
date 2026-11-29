@@ -4,8 +4,8 @@ export const features = {
   releaseWorkflow: process.env.PORTFOLIO_UI_VERSION === "interactive",
 };
 export const workflowKeys = ["devsecopsWorkflow", "dockerWorkflow", "kubernetesWorkflow", "awsWorkflow", "terraformWorkflow", "ansibleWorkflow", "gitopsWorkflow", "monitoringWorkflow", "mlopsWorkflow", "aiopsWorkflow"] as const;
-export const editableKeys = ["releaseWorkflow", "infinityAnimation", ...workflowKeys] as const;
-export const lockedKeys = ["themeToggle", "resumeDownload", "contactForm"] as const;
+export const editableKeys = ["releaseWorkflow", "infinityAnimation", ...workflowKeys, "themeToggle", "resumeDownload", "contactForm"] as const;
+export const lockedKeys = [] as const;
 export type FeatureKey = typeof editableKeys[number] | typeof lockedKeys[number];
 export type FeatureSettings = Record<FeatureKey, boolean> & { workflowDuration: number };
 export const defaultSettings: FeatureSettings = { releaseWorkflow: features.releaseWorkflow, infinityAnimation: true, workflowDuration: 6000, devsecopsWorkflow: false, dockerWorkflow: false, kubernetesWorkflow: false, awsWorkflow: false, terraformWorkflow: false, ansibleWorkflow: false, gitopsWorkflow: false, monitoringWorkflow: false, mlopsWorkflow: false, aiopsWorkflow: false, themeToggle: true, resumeDownload: true, contactForm: true };

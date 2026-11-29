@@ -78,7 +78,7 @@ export async function PATCH(request: Request) {
       settings[key] = body[key];
     }
 
-    // Publish settings to Upstash Redis
+    // Publish all 15 editable feature flags to Upstash Redis
     await writeSettings(settings);
 
     console.info("[Feature Management] Settings published successfully");

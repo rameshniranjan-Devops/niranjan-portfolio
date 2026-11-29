@@ -7,20 +7,28 @@ import { Moon, Sun } from "lucide-react";
 
 type Theme = "day" | "night";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ enabled = true }: { enabled?: boolean }) {
   const [theme, setTheme] = useState<Theme>("day");
   const [mounted, setMounted] = useState(false);
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
+    if (!enabled) {
+      document.documentElement.setAttribute("data-theme", "day");
+      document.documentElement.style.colorScheme = "light";
+      setTheme("day");
+      setMounted(true);
+      return;
+    }
     const current =
       document.documentElement.getAttribute("data-theme");
 
     setTheme(current === "night" ? "night" : "day");
     setMounted(true);
-  }, []);
+  }, [enabled]);
 
   function toggleTheme() {
+    if (!enabled) return;
     const next: Theme = theme === "day" ? "night" : "day";
 
     document.documentElement.setAttribute(
@@ -39,6 +47,8 @@ export default function ThemeToggle() {
 
     setTheme(next);
   }
+
+  if (!enabled) return null;
 
   return (
     <motion.button
