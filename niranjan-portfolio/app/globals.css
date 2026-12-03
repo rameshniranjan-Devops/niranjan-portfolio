@@ -848,15 +848,27 @@ body::before {
   border-color: transparent;
 }
 
-[data-theme="night"] .skills-filter {
+[data-theme="night"] .skills-filter,
+[data-theme="dark"] .skills-filter {
   color: #cbd5e1;
   background: rgba(5, 13, 27, 0.75);
 }
 
-[data-theme="night"] .skills-filter-active {
-  color: #00151d;
-  background: #22d3ee;
+[data-theme="night"] .skills-filter.skills-filter-active,
+[data-theme="dark"] .skills-filter.skills-filter-active {
+  color: #67e8f9;
+  background: #123044;
   border-color: #22d3ee;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.15);
+}
+
+.skills-filter:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-filter { transition: none; }
 }
 
 .skills-card {
