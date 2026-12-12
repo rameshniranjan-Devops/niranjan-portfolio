@@ -50,7 +50,7 @@ export default function Nav({ themeEnabled = true, resumeEnabled = true }: { the
                 Niranjan Ramesh
               </strong>
 
-              <span className="brand-subtitle block text-xs mt-1">
+              <span className="brand-subtitle hidden sm:block text-xs mt-1">
                 DevOps | DevSecOps | Release Engineer
               </span>
             </span>
@@ -83,7 +83,7 @@ export default function Nav({ themeEnabled = true, resumeEnabled = true }: { the
           {/* =====================================
               SOCIAL ICONS AND THEME TOGGLE
           ===================================== */}
-          <div className="navbar-social-icons flex items-center gap-5 xl:gap-6 shrink-0">
+          <div className="navbar-social-icons flex items-center gap-2 sm:gap-5 xl:gap-6 shrink-0">
 
             {/* LinkedIn */}
             <a
@@ -91,7 +91,7 @@ export default function Nav({ themeEnabled = true, resumeEnabled = true }: { the
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="linkedin-link"
+              className="linkedin-link max-sm:!hidden"
             >
               <FaLinkedin size={27} />
             </a>
@@ -102,7 +102,7 @@ export default function Nav({ themeEnabled = true, resumeEnabled = true }: { the
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="github-link"
+              className="github-link max-sm:!hidden"
             >
               <FaGithub size={28} />
             </a>
